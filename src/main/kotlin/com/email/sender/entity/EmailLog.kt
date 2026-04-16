@@ -32,5 +32,5 @@ class EmailLog (
     var sent_at: LocalDateTime,
     @JsonIgnore
     @OneToMany(mappedBy = "emailLog")
-    var recipients: List<Recipient>
+    var recipients: MutableList<Recipient> = mutableListOf()
 )

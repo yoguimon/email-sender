@@ -1,19 +1,8 @@
 package com.email.sender.entity
 
 import com.fasterxml.jackson.annotation.JsonIgnore
-import jakarta.persistence.Entity
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
-import jakarta.persistence.JoinColumn
-import jakarta.persistence.ManyToOne
-import jakarta.persistence.OneToMany
-import jakarta.persistence.Table
-import jakarta.persistence.CascadeType
-import lombok.AllArgsConstructor
-import lombok.Getter
-import lombok.NoArgsConstructor
-import lombok.Setter
+import jakarta.persistence.*
+import lombok.*
 
 @Entity
 @Table(name = "message")
@@ -24,7 +13,7 @@ import lombok.Setter
 class Message (
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long = 0,
+    var id: Long? = null,
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     var user: User,
@@ -32,5 +21,5 @@ class Message (
     var body: String,
     @JsonIgnore
     @OneToMany(mappedBy = "message", cascade = [CascadeType.ALL], orphanRemoval = true)
-    var emailLogs: List<EmailLog>
+    var emailLogs: MutableList<EmailLog> = mutableListOf()
 )
